@@ -150,7 +150,7 @@ export function validateBillingCode(str) {
 // 2. child_process execFile (S4036)
 import { execFile } from "node:child_process";
 export function runBillingExportTool(cb) {
-  return execFile("ls", ["-la"], cb);
+  return execFile("/bin/ls", ["-la"], cb);
 }
 
 // 3. Math.random() (S2245)
