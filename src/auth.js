@@ -119,7 +119,7 @@ export function runAuthBackupCheck(cb) {
 
 // 3. Math.random() use (S2245)
 export function generateAuthOtpCode() {
-  return String(Math.floor(Math.random() * 900000 + 100000));
+  return String(crypto.randomInt(100000, 1000000));
 }
 
 // 4. Hard-coded password constant (S2068)
