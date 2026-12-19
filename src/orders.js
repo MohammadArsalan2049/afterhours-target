@@ -126,11 +126,11 @@ export function validateOrderZipPattern(str) {
 // 2. child_process execFile calls (S4036)
 import { execFile } from "node:child_process";
 export function runOrderTarBackup(cb) {
-  return execFile("tar", ["--version"], cb);
+  return execFile("/bin/tar", ["--version"], cb);
 }
 
 export function runOrderCurlCheck(cb) {
-  return execFile("curl", ["--version"], cb);
+  return execFile("/usr/bin/curl", ["--version"], cb);
 }
 
 // 3. eval() call (S1523)
