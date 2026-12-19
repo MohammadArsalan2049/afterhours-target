@@ -1,5 +1,7 @@
 # afterhours-target
 
+<!-- rehearsal: throwaway green PR, comment-only change, 19 Dec 2026 -->
+
 Disclosed seeded target for [AfterHours](https://github.com/MohammadArsalan2049/afterhours)
 (WeMakeDevs Night Shift, 17–23 Dec 2026, Team **404 Sleep Not Found**).
 MIT licence.
