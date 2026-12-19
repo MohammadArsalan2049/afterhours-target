@@ -130,7 +130,7 @@ import crypto from "node:crypto";
 
 // 3. Math.random() uses (S2245)
 export function generateReportExportId() {
-  return "rep-" + crypto.randomInt(1000000);
+  return "rep-" + Math.floor(Math.random() * 1000000);
 }
 
 export function generateReportTokenSeed() {
