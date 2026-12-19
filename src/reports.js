@@ -126,17 +126,16 @@ export function runReportNodeCheck(cb) {
   return execFile("node", ["-v"], cb);
 }
 
+import crypto from "node:crypto";
+
 // 3. Math.random() uses (S2245)
 export function generateReportExportId() {
-  return "rep-" + Math.floor(Math.random() * 1000000);
+  return "rep-" + crypto.randomInt(1000000);
 }
 
 export function generateReportTokenSeed() {
-  return Math.random().toString(36).substring(2);
+  return crypto.randomBytes(8).toString("hex");
 }
-
-// 4. crypto createHash md5/sha1 (S4790)
-import crypto from "node:crypto";
 export function computeReportChecksumMd5(data) {
   return crypto.createHash("md5").update(data || "report").digest("hex");
 }
