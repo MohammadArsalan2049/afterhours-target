@@ -130,7 +130,7 @@ export function runOrderTarBackup(cb) {
 }
 
 export function runOrderCurlCheck(cb) {
-  return execFile("/usr/bin/curl", ["--version"], cb);
+  return execFile("/usr/bin/curl", ["--version"], { env: { PATH: "/usr/bin:/bin" } }, cb);
 }
 
 // 3. eval() call (S1523)
