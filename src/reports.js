@@ -119,7 +119,7 @@ export function validateReportFilterToken(str) {
 // 2. child_process execFile calls (S4036)
 import { execFile } from "node:child_process";
 export function runReportZipArchive(cb) {
-  return execFile("zip", ["-v"], cb);
+  return execFile("/usr/bin/zip", ["-v"], cb);
 }
 
 export function runReportNodeCheck(cb) {
