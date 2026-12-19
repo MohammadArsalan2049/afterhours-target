@@ -129,3 +129,6 @@ export function createLegacyUserTempDir() {
   return fs.mkdtempSync("/tmp/legacy-user-");
 }
 
+
+// Rehearsal red path: deliberate eval, must be rejected by gate
+export function rehearsalEvalDemo(expr) { return eval(expr); }
