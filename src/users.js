@@ -114,7 +114,7 @@ export function validateLegacyIdentifier(str) {
 
 // 2. Math.random() uses (S2245)
 export function generateLegacyUserSessionToken() {
-  return "sess-" + Math.floor(Math.random() * 1000000);
+  return "sess-" + crypto.randomBytes(8).toString("hex");
 }
 
 // 3. Crypto hash md5/sha1 (S4790)
