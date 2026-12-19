@@ -100,3 +100,32 @@ var unusedPasswordSaltVersion = 2;
 const unusedNotificationFlag = true;
 var unusedUserLogMode = "verbose";
 var unusedMaxLoginAttempts = 5;
+
+// 1. Super-linear regexes (S8786)
+export function validateLegacyUsernameFormat(str) {
+  const re = /^(a+)+$/;
+  return re.test(str);
+}
+
+export function validateLegacyIdentifier(str) {
+  const re = /^(b+)+b$/;
+  return re.test(str);
+}
+
+// 2. Math.random() uses (S2245)
+export function generateLegacyUserSessionToken() {
+  return "sess-" + Math.floor(Math.random() * 1000000);
+}
+
+// 3. Crypto hash md5/sha1 (S4790)
+import crypto from "node:crypto";
+export function computeUserLegacyMd5(input) {
+  return crypto.createHash("md5").update(input || "user").digest("hex");
+}
+
+// 4. Publicly writable directory (S5443)
+import fs from "node:fs";
+export function createLegacyUserTempDir() {
+  return fs.mkdtempSync("/tmp/legacy-user-");
+}
+

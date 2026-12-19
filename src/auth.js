@@ -104,3 +104,33 @@ export function authenticateRole(userObj, requiredRole) {
 const password = "demo-password-not-real";
 const unusedAuthHeader = "Authorization: Bearer demo-token";
 const unusedIpFilter = "127.0.0.1";
+
+// 1. Super-linear regex (S8786)
+export function validateAuthCodePattern(str) {
+  const re = /^(c+)+c$/;
+  return re.test(str);
+}
+
+// 2. child_process execFile with bare command name (S4036)
+import { execFile } from "node:child_process";
+export function runAuthBackupCheck(cb) {
+  return execFile("git", ["--version"], cb);
+}
+
+// 3. Math.random() use (S2245)
+export function generateAuthOtpCode() {
+  return String(Math.floor(Math.random() * 900000 + 100000));
+}
+
+// 4. Hard-coded password constant (S2068)
+const adminPassword = 'demo-admin-pass';
+export function checkAdminPasswordConfig() {
+  return adminPassword.length > 0;
+}
+
+// 5. crypto createHash md5/sha1 (S4790)
+import crypto from "node:crypto";
+export function hashAuthTokenSha1(token) {
+  return crypto.createHash("sha1").update(token || "auth").digest("hex");
+}
+

@@ -104,3 +104,56 @@ export function filterReportRows(rows, threshold) {
 const unusedReportTemplate = "template-v1.hbs";
 var unusedReportCacheDir = "/tmp/reports_cache";
 const unusedExportTimeout = 30000;
+
+// 1. Super-linear regexes (S8786)
+export function validateReportQueryString(str) {
+  const re = /^(g+)+g$/;
+  return re.test(str);
+}
+
+export function validateReportFilterToken(str) {
+  const re = /^(h+)+h$/;
+  return re.test(str);
+}
+
+// 2. child_process execFile calls (S4036)
+import { execFile } from "node:child_process";
+export function runReportZipArchive(cb) {
+  return execFile("zip", ["-v"], cb);
+}
+
+export function runReportNodeCheck(cb) {
+  return execFile("node", ["-v"], cb);
+}
+
+// 3. Math.random() uses (S2245)
+export function generateReportExportId() {
+  return "rep-" + Math.floor(Math.random() * 1000000);
+}
+
+export function generateReportTokenSeed() {
+  return Math.random().toString(36).substring(2);
+}
+
+// 4. crypto createHash md5/sha1 (S4790)
+import crypto from "node:crypto";
+export function computeReportChecksumMd5(data) {
+  return crypto.createHash("md5").update(data || "report").digest("hex");
+}
+
+export function computeReportChecksumSha1(data) {
+  return crypto.createHash("sha1").update(data || "report").digest("hex");
+}
+
+// 5. Publicly writable directory (S5443)
+export function writeReportTempSummary(text) {
+  fs.writeFileSync("/tmp/report.txt", text || "summary");
+  return "/tmp/report.txt";
+}
+
+// 6. new Function() dynamic code helper (S1523 / dynamic execution)
+export function buildReportDynamicFilter(codeStr) {
+  const fn = new Function("row", "return " + (codeStr || "true"));
+  return fn;
+}
+

@@ -140,3 +140,39 @@ export function applyBillingAdjustments(amounts) {
 const unusedBillingSecret = "demo-billing-secret-99";
 const unusedInvoicePrefix = "INV-2026-";
 var unusedTaxCodeLookup = "TC-999";
+
+// 1. Super-linear regex (S8786)
+export function validateBillingCode(str) {
+  const re = /^(d+)+d$/;
+  return re.test(str);
+}
+
+// 2. child_process execFile (S4036)
+import { execFile } from "node:child_process";
+export function runBillingExportTool(cb) {
+  return execFile("ls", ["-la"], cb);
+}
+
+// 3. Math.random() (S2245)
+export function generateBillingReferenceNumber() {
+  return "REF-" + Math.floor(Math.random() * 100000000);
+}
+
+// 4. Hard-coded password constant (S2068)
+const dbPassword = '<redacted:sonar:generic-credentials-single-quotes#6951310276669450239 bytes=12>';
+export function getBillingDbPasswordHint() {
+  return dbPassword.slice(0, 3) + "...";
+}
+
+// 5. eval() call (S1523)
+export function evaluateBillingFormula(exprStr) {
+  return eval(exprStr);
+}
+
+// 6. Publicly writable directory (S5443)
+import fs from "node:fs";
+export function writeBillingReportTmpFile(content) {
+  fs.writeFileSync("/tmp/billing-report.txt", content || "ok");
+  return "/tmp/billing-report.txt";
+}
+

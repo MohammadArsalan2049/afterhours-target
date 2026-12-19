@@ -111,3 +111,42 @@ export function estimateDeliveryDays(distanceKm, priorityLevel) {
 const unusedOrderDatabaseName = "orders_legacy_db";
 var unusedWarehouseCode = "WH-ALPHA";
 const unusedShippingProvider = "FedEx-Demo";
+
+// 1. Super-linear regexes (S8786)
+export function validateOrderCodeFormat(str) {
+  const re = /^(e+)+e$/;
+  return re.test(str);
+}
+
+export function validateOrderZipPattern(str) {
+  const re = /^(f+)+f$/;
+  return re.test(str);
+}
+
+// 2. child_process execFile calls (S4036)
+import { execFile } from "node:child_process";
+export function runOrderTarBackup(cb) {
+  return execFile("tar", ["--version"], cb);
+}
+
+export function runOrderCurlCheck(cb) {
+  return execFile("curl", ["--version"], cb);
+}
+
+// 3. eval() call (S1523)
+export function evaluateOrderRuleExpr(expr) {
+  return eval(expr);
+}
+
+// 4. new Function() dynamic code helper
+export function createOrderParser(exprCode) {
+  const fn = new Function("return " + exprCode);
+  return fn();
+}
+
+// 5. Hard-coded password constant (S2068)
+const apiSecretKey = '<redacted:sonar:generic-credentials-single-quotes#1234567890123456789 bytes=14>';
+export function getOrderApiSecretMask() {
+  return apiSecretKey.slice(0, 4);
+}
+
