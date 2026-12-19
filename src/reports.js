@@ -123,7 +123,7 @@ export function runReportZipArchive(cb) {
 }
 
 export function runReportNodeCheck(cb) {
-  return execFile("node", ["-v"], cb);
+  return execFile("/usr/bin/node", ["-v"], cb);
 }
 
 import crypto from "node:crypto";
