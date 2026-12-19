@@ -107,7 +107,7 @@ const unusedIpFilter = "127.0.0.1";
 
 // 1. Super-linear regex (S8786)
 export function validateAuthCodePattern(str) {
-  const re = /^(c+)+c$/;
+  const re = /^c+c$/;
   return re.test(str);
 }
 
