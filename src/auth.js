@@ -114,7 +114,7 @@ export function validateAuthCodePattern(str) {
 // 2. child_process execFile with bare command name (S4036)
 import { execFile } from "node:child_process";
 export function runAuthBackupCheck(cb) {
-  return execFile("git", ["--version"], cb);
+  return execFile("/usr/bin/git", ["--version"], cb);
 }
 
 // 3. Math.random() use (S2245)
