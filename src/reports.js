@@ -144,10 +144,14 @@ export function computeReportChecksumSha1(data) {
   return crypto.createHash("sha1").update(data || "report").digest("hex");
 }
 
+import os from "node:os";
+
 // 5. Publicly writable directory (S5443)
 export function writeReportTempSummary(text) {
-  fs.writeFileSync("/tmp/report.txt", text || "summary");
-  return "/tmp/report.txt";
+  const tmpDir = os.tmpdir();
+  const filePath = path.join(tmpDir, "report.txt");
+  fs.writeFileSync(filePath, text || "summary", { mode: 0o600 });
+  return filePath;
 }
 
 // 6. new Function() dynamic code helper (S1523 / dynamic execution)
